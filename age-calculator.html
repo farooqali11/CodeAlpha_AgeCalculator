@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Age Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #4e73df, #1cc88a);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        width: 320px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      input {
+        padding: 10px;
+        margin: 10px 0;
+        width: 90%;
+      }
+
+      button {
+        padding: 10px;
+        width: 100%;
+        background: #4e73df;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      button:hover {
+        background: #2e59d9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Age Calculator</h2>
+
+      <label>Select Your Date of Birth:</label>
+      <input type="date" id="dob" />
+
+      <button onclick="calculateAge()">Calculate Age</button>
+
+      <h3 id="result"></h3>
+    </div>
+
+    <script>
+      function calculateAge() {
+        let dob = document.getElementById("dob").value;
+
+        if (dob === "") {
+          document.getElementById("result").innerHTML =
+            "Please select your date of birth!";
+          return;
+        }
+
+        let birthDate = new Date(dob);
+        let today = new Date();
+
+        let years = today.getFullYear() - birthDate.getFullYear();
+        let months = today.getMonth() - birthDate.getMonth();
+        let days = today.getDate() - birthDate.getDate();
+
+        if (days < 0) {
+          months--;
+          let prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+          days += prevMonth.getDate();
+        }
+
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+
+        // Next Birthday
+        let nextBirthday = new Date(
+          today.getFullYear(),
+          birthDate.getMonth(),
+          birthDate.getDate(),
+        );
+        if (nextBirthday < today) {
+          nextBirthday.setFullYear(today.getFullYear() + 1);
+        }
+        let daysLeft = Math.ceil(
+          (nextBirthday - today) / (1000 * 60 * 60 * 24),
+        );
+
+        // Total days lived
+        let totalDays = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
+
+        document.getElementById("result").innerHTML =
+          `${years} Years, ${months} Months, ${days} Days <br>
+        Next Birthday: ${daysLeft} days <br>
+        Days Lived: ${totalDays}`;
+      }
+    </script>
+  </body>
+</html>
